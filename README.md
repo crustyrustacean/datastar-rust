@@ -9,7 +9,7 @@
 An implementation of the [Datastar] SDK in Rust
 with framework integration for [Actix Web], [Axum], [Rocket], and [Warp].
 
-Supports Datastar **1.0.4**. Its SSE event format and SDK defaults are unchanged
+Supports Datastar **1.0.5**. Its SSE event format and SDK defaults are unchanged
 from 1.0.3.
 
 Rust web frameworks own SSE stream lifecycle and backpressure, so this SDK
@@ -34,8 +34,7 @@ signals in the JSON body. GET and DELETE continue to send signals in the
 `datastar` URL query parameter.
 
 - **Actix Web:** `datastar::actix_web::ReadSignals<T>` reads QUERY bodies.
-  Route the method with `web::method(Method::from_bytes(b"QUERY")?)`; the
-  built-in method guards do not cover custom methods. See
+  Route the method with `web::query()`. See
   [`actix-test-suite`](./examples/actix-test-suite.rs).
 - **Axum:** `ReadSignals<T>` reads QUERY bodies. Route the method using
   `axum::routing::any` or a method-router fallback; `MethodFilter` does not
@@ -51,7 +50,8 @@ The new free Datastar Rocket browser bundle is unrelated to Rust's Rocket
 framework. It uses the same SDK events. The other
 [1.0.4 release changes](https://github.com/starfederation/datastar/releases/tag/v1.0.4),
 including CSP nonce aliases, request cancellation, and signal reactivity fixes,
-are handled by the browser bundle.
+are handled by the browser bundle. The same holds for the
+[1.0.5 fixes](https://github.com/starfederation/datastar/releases/tag/v1.0.5).
 
 ## Long-lived streams
 
@@ -82,7 +82,7 @@ Or run the official test runner in Docker:
 make test-datastar-sdk-docker
 ```
 
-The runner defaults to the suite at Datastar 1.0.4 and also checks QUERY routing
+The runner defaults to the suite at Datastar 1.0.5 and also checks QUERY routing
 and responses for Actix Web, Axum, and Warp. Set `DATASTAR_SDK_TEST_VERSION=latest` to test
 against the newest upstream suite.
 
